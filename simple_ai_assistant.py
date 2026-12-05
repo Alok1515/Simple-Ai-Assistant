@@ -32,14 +32,18 @@ while True:
         }
     )
 
-    response = client.chat.completions.create(
-        model=os.getenv("MODEL"),
-        messages=messages,
-        tools=Tools
-    )
 
-    msg = response.choices[0].message
-    if msg.tool_calls:
+    while True: 
+        response = client.chat.completions.create(
+            model=os.getenv("MODEL"),
+            messages=messages,
+            tools=Tools
+        )
+        msg = response.choices[0].message
+
+        if not msg.tool_calls:
+            break
+
         messages.append(msg)
 
         for tool_call in msg.tool_calls:
@@ -53,15 +57,7 @@ while True:
                "role": "tool",
                "tool_id" : tool_call.id,
                "content" : str(result),
-           })
-
-    #2nd call to llm api
-    response = client.chat.completions.create(
-        model=os.getenv("MODEL"),
-        messages=messages
-    )
-
-    msg = response.choices[0].message
+            })
 
     messages.append({
         "role" : "assistant",
