@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-from tools import Tools, run_tool
+from tools import TOOLS, run_tool
 from Utilities.utilities import log
 
 load_dotenv()
@@ -33,39 +33,45 @@ def stream_chat(history):
         model=os.getenv("MODEL"),
         messages=history,
         stream=True,
-        tools = Tools.TOOLS
+        tools = TOOLS
     )
     
     full_response = ""
     calls = {} # index -> tool call object
     label_printed = False
     
-    for chunk in stream:
-        if not chunk.choices:
-            continue
-        
-        delta = chunk.choices[0].delta
-        
-        # 1. content streaming:  Do we have message content from LLM?
-        if delta.content:
-            if not label_printed:
-                print("🤖Assistant: ", end="", flush=True)
-                label_printed = True
-            print(delta.content, end="", flush=True)
-            full_response += delta.content
+    
+    # streaming starts here
+    try:
+        for chunk in stream:
+            if not chunk.choices: # some chunks may not contain choices, so we skip them
+                continue
             
-        # 2. tool call streaming: Do we have tool calls from LLM?
-        for tc in (delta.tool_calls or []):
-            obj = calls.setdefault(
-                tc.index,
-                SimpleNamespace(id=None, function=SimpleNamespace(name="", arguments="")),
-            )
-            if tc.id:
-                obj.id = tc.id
-            if tc.function and tc.function.name:
-                obj.function.name += tc.function.name
-            if tc.function and tc.function.arguments:
-                obj.function.arguments += tc.function.arguments
+            delta = chunk.choices[0].delta
+            
+            # 1. content streaming:  Do we have message content from LLM?
+            if delta.content:
+                if not label_printed:
+                    print("🤖Assistant: ", end="", flush=True)
+                    label_printed = True
+                print(delta.content, end="", flush=True)
+                full_response += delta.content
+                
+            # 2. tool call streaming: Do we have tool calls from LLM?
+            for tc in (delta.tool_calls or []):
+                obj = calls.setdefault(
+                    tc.index,
+                    SimpleNamespace(id=None, function=SimpleNamespace(name="", arguments="")),
+                )
+                if tc.id:
+                    obj.id = tc.id
+                if tc.function and tc.function.name:
+                    obj.function.name += tc.function.name
+                if tc.function and tc.function.arguments:
+                    obj.function.arguments += tc.function.arguments
+    except KeyboardInterrupt:
+        print("\nStreaming interrupted by user.")
+        calls = {}  # Reset calls if interrupted
                 
     if label_printed:
         print() # newline after the assistant's response
