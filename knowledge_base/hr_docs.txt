@@ -1,10 +1,28 @@
 ACME Corp HR Policies and Employee Handbook
+
+
 Working Hours: The standard work week is Monday to Friday, 9:30 AM to 6:30 PM, including a one hour lunch break. Hybrid work is allowed: 3 days in office and 2 days remote, subject to manager approval.
+
+
 Code of Conduct: Employees must treat colleagues with respect. Harassment, discrimination, bullying and retaliation are strictly prohibited and may lead to termination. Concerns can be reported to hr@acmecorp.example or the anonymous ethics hotline.
+
+
 Dress Code: Business casual in the office. Smart casual on Fridays.
+
+
 Performance Reviews: Reviews happen twice a year, in June and December. Ratings influence promotions and annual salary increments.
+
+
 Salary and Payroll: Salaries are paid on the last working day of each month by bank transfer. Payslips are available on the HR portal.
+
+
 Benefits: Health insurance for the employee, spouse and up to two children. Provident fund contribution of 12% of basic salary. Annual learning budget of 25,000 rupees for courses and certifications.
+
+
 Expense Reimbursement: Submit claims with receipts within 30 days of the expense. Manager approval is required, and payment is made with the next payroll.
+
+
 Resignation and Exit: Employees must give 60 days written notice. Final settlement is processed within 45 days of the last working day. An exit interview is held with HR.
+
+
 Confidentiality: Employees must not share company data, source code or client information outside the company, during or after employment.

@@ -1,0 +1,119 @@
+import os
+from dotenv import load_dotenv
+import numpy
+from openai import OpenAI
+
+load_dotenv()
+
+client = OpenAI(
+    base_url=os.getenv("BASE_URL"),
+    api_key=os.getenv("API_KEY")
+)
+
+EMBED_MODEL = os.getenv("EMBED_MODEL")
+KB_FOLDER = os.getenv("KB_FOLDER")
+
+# Get embedding for a given text
+def get_embedding(text):
+    response = client.embeddings.create(
+        model=EMBED_MODEL,
+        input=[text]
+    )
+    return response.data[0].embedding
+
+#get the cosine similarity between two vectors
+def cosine_similarity(A, B):
+    dot_product = numpy.dot(A, B)
+    norm_A = numpy.linalg.norm(A)
+    norm_B = numpy.linalg.norm(B)
+    return dot_product / (norm_A * norm_B)
+
+
+#load the knowledge base files and create embeddings for each file
+def load_documents(folder=KB_FOLDER):
+    
+    documents = []
+    
+    for filename in sorted(os.listdir(folder)):
+        if not filename.endswith(".txt"):
+            continue
+        
+        path = os.path.join(folder, filename)
+        with open(path, "r", encoding="utf-8") as f:
+            documents.append(
+                {
+                    "source": filename,
+                    "text": f.read(),
+                }
+            )
+                
+    return documents
+
+
+# Add embeddings to the documents
+def add_embeddings(chunks):
+    for chunk in chunks:
+        vector = get_embedding(chunk["text"])
+        chunk["vector"] = vector
+        
+    return chunks
+
+#search method to search for the top_k documents for user query
+def search(query, chunks, top_k=3):
+    query_vector = get_embedding(query)
+    
+    results = []
+    for chunk in chunks:
+        score = cosine_similarity(query_vector, chunk["vector"])
+        results.append({
+            "score": float(score),
+            "source": chunk["source"],
+            "chunk_id": chunk["chunk_id"],
+            "text": chunk["text"],
+            "size": len(chunk["text"])
+        })
+        
+    results.sort(key=lambda rec: rec["score"], reverse=True)
+    return results[:top_k]
+
+# Test the search functionality
+def test(user_query, chunks, top_k=3):
+    print(f"\nUser query: {user_query}\n")
+    results = search(user_query, chunks, top_k)
+    
+    for r in results:
+        print(f" {r['source']} (score: {r['score']:.4f}, size: {r['size']})")
+        print(f"  {r['text']}\n")
+
+#Takes one file and craete multiple chunk from it. one section = one chunk
+def chunk_document(document):
+    chunks = []
+    chunk_id = 0
+    
+    for part in document["text"].split("\n\n"):
+        if part.strip():  # Skip empty parts
+            chunks.append({
+                "source": document["source"],
+                "chunk_id": chunk_id,
+                "text": part.strip(),
+            })
+            chunk_id += 1
+
+    return chunks
+
+def create_chunks():
+    documents = load_documents()
+    chunks = []
+    
+    for document in documents:
+        chunks.extend(chunk_document(document))
+        
+    return chunks
+
+# lets start testing
+chunks = create_chunks()
+chunks = add_embeddings(chunks)
+
+print(f"we have embedded {len(chunks)} chunks from the knowledge base folder '{KB_FOLDER}' and created embeddings for each chunk.")
+user_query = "What are the benefits of maternity leave?"
+test(user_query, chunks,3)
