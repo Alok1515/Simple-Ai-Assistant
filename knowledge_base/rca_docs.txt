@@ -1,18 +1,31 @@
-ACME Corp Root Cause Analysis (RCA) Guidelines
+[rca_docs.txt #1]
+RCA Docs - Purpose
+An RCA is written after every Severity 1 or Severity 2 incident to find why it happened and how to prevent it. The goal is learning, not blame.
 
-Purpose: An RCA is written after every Severity 1 or Severity 2 incident to find why it happened and how to prevent it. The goal is learning, not blame.
+[rca_docs.txt #2]
+RCA Docs - Severity Levels
+Severity 1 is a full outage or data loss affecting customers. Severity 2 is a major feature degraded for many customers. Severity 3 is a minor issue with a workaround.
 
+[rca_docs.txt #3]
+RCA Docs - Timeline and Template
+The RCA must be drafted within 3 business days of resolution and reviewed within 5 business days. It includes a summary, impact, timeline, root cause, contributing factors, detection, resolution and action items.
 
-Severity Levels: Severity 1 means a full outage or data loss affecting customers. Severity 2 means a major feature is degraded for many customers. Severity 3 means a minor issue with a workaround.
+[rca_docs.txt #4]
+RCA Docs - Sample Incident INC-2041 Impact
+Login service outage on 12 March, lasting 47 minutes, Severity 1. About 30% of users could not log in and around 1,200 support tickets were raised.
 
+[rca_docs.txt #5]
+RCA Docs - Sample Incident INC-2041 Timeline
+At 10:02 a deployment of the authentication service began. At 10:09 error rates rose above 20% and alerts fired. At 10:35 the deployment was rolled back, and at 10:49 service was fully restored.
 
-Timeline: The RCA must be drafted within 3 business days of the incident being resolved and reviewed within 5 business days.
+[rca_docs.txt #6]
+RCA Docs - Sample Incident INC-2041 Root Cause
+A database migration added a column without a default value, which made login queries fail on older application instances still running during the rollout. Staging did not show the issue because its database was smaller, and there was no automated check for backward-compatible migrations.
 
+[rca_docs.txt #7]
+RCA Docs - Sample Incident INC-2041 Action Items
+Add a migration compatibility check to CI, owned by the Platform team, due 30 April. Enable canary deployments for the authentication service, owned by the SRE team, due 15 May. Update the rollback runbook, owned by the on-call lead, due 20 March.
 
-RCA Template: Every RCA includes a summary, impact, timeline, root cause, contributing factors, detection, resolution, and action items.
-
-
-Sample RCA: Incident INC-2041, Login Service Outage Date: 12 March. Duration: 47 minutes. Severity: 1. Impact: About 30% of users could not log in. Around 1,200 support tickets were raised. Timeline: 10:02 a deployment of the authentication service began. 10:09 error rates rose above 20% and alerts fired. 10:15 on-call engineer acknowledged. 10:35 the deployment was rolled back. 10:49 service fully restored. Root Cause: A database migration added a column without a default value, which made login queries fail on older application instances still running during the rollout. Contributing Factors: The staging database was smaller and did not show the issue. There was no automated check for backward-compatible migrations. Detection: Monitoring alerts fired 7 minutes after deployment. Action Items: Add a migration compatibility check to CI, owner Platform team, due 30 April. Enable canary deployments for the authentication service, owner SRE team, due 15 May. Update the runbook for fast rollback, owner on-call lead, due 20 March.
-
-
-Five Whys Technique: Ask why repeatedly, usually five times, until you reach a process or system cause rather than a person.
+[rca_docs.txt #8]
+RCA Docs - Five Whys
+Ask why repeatedly, usually five times, until you reach a process or system cause rather than a person.

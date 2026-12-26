@@ -1,28 +1,35 @@
-ACME Corp HR Policies and Employee Handbook
+[hr_docs.txt #1]
+HR Policy - Working Hours
+The work week is Monday to Friday, 9:30 AM to 6:30 PM, with a one hour lunch break. Hybrid work is allowed: 3 days in office and 2 days remote, with manager approval.
 
+[hr_docs.txt #2]
+HR Policy - Code of Conduct
+Employees must treat colleagues with respect. Harassment, discrimination, bullying and retaliation are prohibited and may lead to termination. Report concerns to hr@acmecorp.example or the anonymous ethics hotline.
 
-Working Hours: The standard work week is Monday to Friday, 9:30 AM to 6:30 PM, including a one hour lunch break. Hybrid work is allowed: 3 days in office and 2 days remote, subject to manager approval.
+[hr_docs.txt #3]
+HR Policy - Dress Code
+Business casual in the office. Smart casual on Fridays.
 
+[hr_docs.txt #4]
+HR Policy - Performance Reviews
+Reviews happen twice a year, in June and December. Ratings influence promotions and annual salary increments.
 
-Code of Conduct: Employees must treat colleagues with respect. Harassment, discrimination, bullying and retaliation are strictly prohibited and may lead to termination. Concerns can be reported to hr@acmecorp.example or the anonymous ethics hotline.
+[hr_docs.txt #5]
+HR Policy - Salary and Payroll
+Salaries are paid on the last working day of each month by bank transfer. Payslips are on the HR portal.
 
+[hr_docs.txt #6]
+HR Policy - Benefits
+Health insurance covers the employee, spouse and up to two children. Provident fund is 12% of basic salary. The annual learning budget is 25,000 rupees.
 
-Dress Code: Business casual in the office. Smart casual on Fridays.
+[hr_docs.txt #7]
+HR Policy - Expense Reimbursement
+Submit claims with receipts within 30 days. Manager approval is required, and payment comes with the next payroll.
 
+[hr_docs.txt #8]
+HR Policy - Resignation and Exit
+Employees must give 60 days written notice. Final settlement is processed within 45 days of the last working day, after an exit interview with HR.
 
-Performance Reviews: Reviews happen twice a year, in June and December. Ratings influence promotions and annual salary increments.
-
-
-Salary and Payroll: Salaries are paid on the last working day of each month by bank transfer. Payslips are available on the HR portal.
-
-
-Benefits: Health insurance for the employee, spouse and up to two children. Provident fund contribution of 12% of basic salary. Annual learning budget of 25,000 rupees for courses and certifications.
-
-
-Expense Reimbursement: Submit claims with receipts within 30 days of the expense. Manager approval is required, and payment is made with the next payroll.
-
-
-Resignation and Exit: Employees must give 60 days written notice. Final settlement is processed within 45 days of the last working day. An exit interview is held with HR.
-
-
-Confidentiality: Employees must not share company data, source code or client information outside the company, during or after employment.
+[hr_docs.txt #9]
+HR Policy - Confidentiality
+Employees must not share company data, source code or client information outside the company, during or after employment.

@@ -3,6 +3,8 @@ from Utilities.utilities import log
 import requests
 import json
 
+from rag import search
+
 def get_current_time():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -14,6 +16,25 @@ def get_city_weather(city):
 
 def get_user_city():
     return "Darbhanga"
+
+def search_knowledge_base(query):
+    results = search(query, top_k=2)
+    
+    log(f"knowledge base search {query}")
+    for r in results:
+        log(f"   ↪{r['score']:.2f} - {r['source']} #{r['chunk_id']}")
+        
+    blocks = []
+    for r in results:
+        sourceFileName = r["source"]
+        chunk_id = r["chunk_id"]
+        chunk_text = r["text"]
+        
+        header = f"[{sourceFileName} #{chunk_id}]"
+        block = f"{header}\n{chunk_text}"
+        blocks.append(block)
+        
+    return "\n\n".join(blocks)
 
 
 TOOLS = [
@@ -49,6 +70,26 @@ TOOLS = [
             "parameters" : {"type" : "object","properties" : {},}
         },
     },
+    {
+        "type" : "function",
+        "function" : {
+            "name" : "search_knowledge_base",
+            "description" : "Searches the ACM corp company knowledge base : leave policies, maternity leave, paternity leave, sick leave, vacation leave, and other HR related policies. Use this when the user asks for company policies or HR related questions."
+                            "reports and travel expenses policies. Use it for any question about company policies ot documentation. Use this when the user asks for company policies or HR related questions."
+                            "returns the most relevant passage with thier source.",
+                            
+            "parameters" : {
+                "type" : "object",
+                "properties" : {
+                    "query" : {
+                        "type" : "string",
+                        "description" : "The user's query to search in the knowledge base.",
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+    }
     
 ]
 
@@ -56,6 +97,7 @@ FUNCTION_NAME_TO_FUNCTION_MAP = {
     "get_current_time" : get_current_time,
     "get_city_weather" : get_city_weather,
     "get_user_city" : get_user_city,
+    "search_knowledge_base" : search_knowledge_base
 }
 
 def run_tool(tool_call):

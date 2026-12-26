@@ -1,27 +1,35 @@
-ACME Corp Travel and Expense Policy
+[travel_expense.txt #1]
+Travel Expense - Approval
+All business travel needs prior written approval from the manager. International travel also needs department head approval at least 14 days in advance.
 
-Approval: All business travel needs prior written approval from the manager. International travel also needs department head approval at least 14 days in advance.
+[travel_expense.txt #2]
+Travel Expense - Booking
+Book through the company travel portal. Flights are economy and should be booked at least 7 days ahead when possible. Flights longer than 6 hours may be premium economy with approval.
 
+[travel_expense.txt #3]
+Travel Expense - Accommodation
+Hotels are capped at 6,000 rupees per night in metro cities and 4,000 rupees elsewhere. The international limit is 150 US dollars per night.
 
-Booking: Book through the company travel portal. Flights should be economy class and booked at least 7 days ahead when possible. Flights longer than 6 hours may be booked in premium economy with approval.
+[travel_expense.txt #4]
+Travel Expense - Meals
+The daily meal allowance is 1,500 rupees domestic and 60 US dollars international. Alcohol is not reimbursable.
 
+[travel_expense.txt #5]
+Travel Expense - Local Transport
+Use public transport, ride-hailing or economy cabs. Personal vehicle use is reimbursed at 12 rupees per kilometer. Keep receipts for all rides above 500 rupees.
 
-Accommodation: Hotels up to 6,000 rupees per night in metro cities and 4,000 rupees per night elsewhere. International limits are 150 US dollars per night. Choose hotels close to the work location.
+[travel_expense.txt #6]
+Travel Expense - Client Entertainment
+Client entertainment needs prior approval and is capped at 3,000 rupees per person. Record the client's name and the purpose.
 
+[travel_expense.txt #7]
+Travel Expense - Not Reimbursable
+Personal entertainment, minibar charges, laundry on trips under 5 days, traffic fines, and travel insurance for family members are not reimbursed.
 
-Daily Meal Allowance: 1,500 rupees per day domestic and 60 US dollars per day international. Alcohol is not reimbursable.
+[travel_expense.txt #8]
+Travel Expense - Advances
+Employees can request an advance of up to 80% of the estimated cost. Unused advances must be returned within 7 days of the trip.
 
-
-Local Transport: Use public transport, ride-hailing or economy cabs. Personal vehicle use is reimbursed at 12 rupees per kilometer. Keep receipts for all rides above 500 rupees.
-
-
-Client Entertainment: Requires prior approval. Up to 3,000 rupees per person, with the client’s name and purpose recorded.
-
-
-Not Reimbursable: Personal entertainment, minibar charges, laundry on trips under 5 days, traffic fines, and travel insurance for family members.
-
-
-Advances: Employees can request a travel advance up to 80% of the estimated cost. Unused advances must be returned within 7 days of the trip.
-
-
-Submitting Expenses: File the expense report in the HR portal within 15 days of returning, with itemized receipts. Claims after 30 days may be rejected. Approved claims are paid in the next payroll cycle.
+[travel_expense.txt #9]
+Travel Expense - Submitting Claims
+File the expense report on the HR portal within 15 days of returning, with itemized receipts. Claims after 30 days may be rejected. Approved claims are paid in the next payroll cycle.

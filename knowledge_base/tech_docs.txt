@@ -1,30 +1,31 @@
-ACME Corp Engineering and Technical Documentation
+[tech_docs.txt #1]
+Tech Docs - Architecture
+The platform is built on microservices: authentication, billing, notifications and the API gateway. Services talk over REST and use a message queue for asynchronous events. Data is stored in PostgreSQL, with Redis for caching.
 
-Architecture Overview: The platform is built on microservices. Core services are authentication, billing, notifications and the API gateway. Services communicate over REST and use a message queue for asynchronous events. Data is stored in PostgreSQL, with Redis for caching.
+[tech_docs.txt #2]
+Tech Docs - Tech Stack
+The backend uses Python and FastAPI. The frontend uses React and TypeScript. Infrastructure runs on AWS with Docker and Kubernetes. CI/CD runs on GitHub Actions.
 
+[tech_docs.txt #3]
+Tech Docs - Development Setup
+Clone the repository, copy the example environment file to a new file named env, install dependencies, and start the local server with Docker Compose. The API runs at localhost port 8000.
 
-Tech Stack: Backend in Python and FastAPI. Frontend in React and TypeScript. Infrastructure on AWS using Docker and Kubernetes. CI/CD runs on GitHub Actions.
+[tech_docs.txt #4]
+Tech Docs - Branching and Code Review
+Create feature branches from main. Every change needs a pull request with at least 2 approvals and passing CI. Keep pull requests under 400 lines where possible. Reviewers respond within 1 business day.
 
+[tech_docs.txt #5]
+Tech Docs - Testing
+New code needs at least 80% unit test coverage. Integration tests run on every pull request, and end-to-end tests run nightly.
 
-Development Setup: Clone the repository, copy the example environment file to a new file named env, install dependencies, and run the local server with Docker Compose. The API runs at localhost port 8000.
+[tech_docs.txt #6]
+Tech Docs - Deployment
+Merges to main deploy automatically to staging. Production releases happen every Tuesday and Thursday at 2 PM IST after manager approval. Hotfixes can go out anytime with on-call lead approval.
 
+[tech_docs.txt #7]
+Tech Docs - API Standards
+All endpoints use JSON, are versioned like v1 in the path, and require a bearer token. The rate limit is 100 requests per minute per user. Errors return a standard code, message and request ID.
 
-Branching Strategy: Create feature branches from main using the format feature slash short-description. Open a pull request for every change. Merging requires at least 2 approvals and passing CI checks.
-
-
-Code Review Standards: Keep pull requests under 400 lines where possible. Include tests and update documentation. Reviewers should respond within 1 business day.
-
-
-Testing: Minimum 80% unit test coverage for new code. Integration tests run on every pull request. End-to-end tests run nightly.
-
-
-Deployment: Merges to main deploy automatically to staging. Production releases happen every Tuesday and Thursday at 2 PM IST after manager approval. Hotfixes can be deployed anytime with on-call lead approval.
-
-
-API Standards: All endpoints use JSON, are versioned like v1 in the path, and require a bearer token. Rate limit is 100 requests per minute per user. Errors return a standard code, message and request ID.
-
-
-Security: Never commit secrets to the repository. Use the secrets manager. Enable two-factor authentication on all accounts. Report vulnerabilities to security@acmecorp.example.
-
-
-On-Call: Engineers rotate on-call weekly. The primary on-call must acknowledge alerts within 15 minutes.
+[tech_docs.txt #8]
+Tech Docs - Security and On-Call
+Never commit secrets to the repository. Use the secrets manager and enable two-factor authentication. Report vulnerabilities to security@acmecorp.example. On-call rotates weekly, and the primary must acknowledge alerts within 15 minutes.

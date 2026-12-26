@@ -1,24 +1,31 @@
-ACME Corp Medical Policy
+[medical_policy.txt #1]
+Medical Policy - Eligibility
+All full-time employees are covered from day one. Coverage extends to the employee, spouse and up to two dependent children. Parents can be added during open enrollment for an extra premium.
 
-Eligibility: All full-time employees are covered from their first day. Coverage extends to the employee, spouse and up to two dependent children. Parents can be added during open enrollment for an additional premium.
+[medical_policy.txt #2]
+Medical Policy - Coverage Limit
+The group health cover is 5 lakh rupees per family per year. A top-up of up to 10 lakh rupees is available at the employee's cost.
 
+[medical_policy.txt #3]
+Medical Policy - Maternity Cover
+Hospitalization for childbirth is covered up to 75,000 rupees. The maternity cover starts after 9 months of service.
 
-Coverage Limit: The company provides a group health insurance cover of 5 lakh rupees per family per year. A top-up cover of up to 10 lakh rupees is available at the employee’s cost.
+[medical_policy.txt #4]
+Medical Policy - What Is Covered
+Covered items are hospitalization of at least 24 hours, surgery, ICU, ambulance and day-care procedures. Expenses for 30 days before and 60 days after hospitalization are also covered.
 
+[medical_policy.txt #5]
+Medical Policy - Exclusions
+Not covered are cosmetic procedures, infertility treatment, and dental treatment unless caused by an accident. Conditions diagnosed before joining are excluded for the first 2 years.
 
-What Is Covered: Hospitalization for at least 24 hours, surgery, ICU charges, ambulance, and day-care procedures. Pre-hospitalization expenses for 30 days and post-hospitalization expenses for 60 days are covered. Maternity expenses are covered up to 75,000 rupees.
+[medical_policy.txt #6]
+Medical Policy - Cashless Claims
+Show the insurance card at a network hospital. Planned admissions must be intimated 48 hours in advance. Emergencies must be intimated within 24 hours of admission.
 
+[medical_policy.txt #7]
+Medical Policy - Reimbursement Claims
+For non-network hospitals, pay first and submit bills, discharge summary and prescriptions to HR within 15 days of discharge. Settlement takes up to 30 days.
 
-What Is Not Covered: Cosmetic procedures, dental treatment unless caused by an accident, infertility treatment, and conditions diagnosed before joining within the first 2 years of the policy.
-
-
-Cashless Claims: Show the insurance card at a network hospital. Planned admissions must be intimated 48 hours in advance. Emergencies must be intimated within 24 hours of admission.
-
-
-Reimbursement Claims: For non-network hospitals, pay first and submit bills, discharge summary and prescriptions to HR within 15 days of discharge. Settlement takes up to 30 days.
-
-
-Annual Health Checkup: Every employee is eligible for one free full-body checkup per year at partner clinics.
-
-
-Mental Health Support: Employees get 6 free counseling sessions per year through the employee assistance program. All sessions are confidential.
+[medical_policy.txt #8]
+Medical Policy - Health Checkup and Counseling
+Every employee gets one free full-body checkup per year and 6 free confidential counseling sessions through the employee assistance program. For claim help, write to benefits@acmecorp.example.
